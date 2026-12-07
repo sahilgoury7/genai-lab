@@ -53,7 +53,7 @@ flowchart TD
 
 ---
 
-## 📁 Folder Structure
+## 📁 Folder Structure & About These Files
 
 ```text
 langgraph_agent/
@@ -62,6 +62,21 @@ langgraph_agent/
 ├── .env.example         # Environment variable template
 └── README.md            # Project documentation
 ```
+
+### 📄 File-by-File Breakdown
+
+| File | Purpose | What's Inside |
+| :--- | :--- | :--- |
+| **`langgraph_agent.py`** | Main executable agent | Env config (`GEMINI_API_KEY`, `AGENT_MODEL`), 3 `@tool` functions (`calculator`, `read_file`, `web_search`), `StateGraph(MessagesState)` + `ToolNode` + `MemorySaver`, and `chat()` streaming CLI. |
+| **`requirements.txt`** | Dependency manifest | Pins required packages (`langgraph`, `langchain-google-genai`, `langchain-core`, `python-dotenv`, `requests`). |
+| **`.env.example`** | Safe secrets template | Shows required/optional environment variables (`GEMINI_API_KEY`, `AGENT_MODEL`) without exposing real API keys. |
+| **`README.md`** | Project documentation | Architecture diagram, file overview, setup instructions, CLI commands, and sample usage. |
+
+### 🔍 Inside `langgraph_agent.py`
+* **Configuration & Guardrails:** Loads `.env`, validates `GEMINI_API_KEY`, sets `MODEL` (default `gemini-3.5-flash-lite`), `MAX_FILE_CHARS = 8000`, and `SYSTEM_PROMPT`.
+* **Tools Layer:** Implements `_safe_eval` + `calculator`, UTF-8 `read_file`, and Wikipedia `web_search` wrapped with `@tool` and `try/except` error handling.
+* **Graph Layer:** Wires `agent_node` and `ToolNode(tools)` using `START`, `tools_condition`, `"tools" -> "agent"`, and compiles with `MemorySaver()`.
+* **CLI Layer (`chat()`):** Generates a `uuid4` `thread_id` (resettable via `new`), caps loops at `recursion_limit: 15`, and streams live `[tool call]`, `[tool result]`, and `Agent:` responses.
 
 ---
 
