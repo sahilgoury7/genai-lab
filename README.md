@@ -20,7 +20,7 @@
 | **03** | **Time-Series Stock Predictor** | **Recurrent Networks (RNN / LSTM)**<br>SimpleRNN vs LSTM vs Bi-LSTM | 45-day lookback sliding window regression on Nifty 50 daily market data. | *Coming Soon* | 🚧 In Progress |
 | **04** | **Transformers & Self-Attention** | **NLP & LLM Foundations**<br>Scaled Dot-Product ($Q,K,V$) & Multi-Head | Scratch implementation of Attention mechanics & positional encoding. | *Upcoming* | ⏳ Queued |
 | **05** | **RAG Systems & Vector DBs** | **Information Retrieval & GenAI**<br>ChromaDB, Hybrid Retrieval, Reranking | Production document Q&A pipeline with hallucination guardrails. | *Upcoming* | ⏳ Queued |
-| **06** | **Autonomous Agentic AI** | **Multi-Agent Systems**<br>LangGraph / CrewAI, Tool Calling | Cyclic state graphs, human-in-the-loop, and external tool execution. | *Upcoming* | ⏳ Queued |
+| **06** | [**Autonomous Agentic AI (LangGraph)**](./langgraph_agent) | **Agentic AI Systems**<br>LangGraph (`StateGraph`, `ToolNode`, `MemorySaver`) | Cyclic tool-calling agent with AST `calculator`, `read_file`, Wikipedia `web_search`, and streaming CLI. | [🐍 Agent](./langgraph_agent/langgraph_agent.py)<br>[📖 README](./langgraph_agent/README.md) | ✅ Completed |
 
 ---
 

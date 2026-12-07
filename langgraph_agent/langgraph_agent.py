@@ -4,7 +4,7 @@ Tools: calculator, read_file, web_search
 Features: conversation memory (MemorySaver), safe calculator, CLI chat loop
 
 Run (inside .venv):
-    python ai_agent/langgraph_agent.py
+    python langgraph_agent/langgraph_agent.py
 
 Env (.env file):
     GEMINI_API_KEY=...
